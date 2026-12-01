@@ -22,15 +22,24 @@ Means over the public and private tasks on which each configuration has a scored
 
 ## Run the benchmark
 
-The 100 public tasks are released as complete [Harbor](https://harborframework.com/) tasks on Hugging Face, with measurements, graders and oracle solutions:
+The 100 public tasks are released on Hugging Face as [Harbor](https://harborframework.com/) tasks (Harbor 0.24.0 or later), with measurements, graders and oracle solutions. The default release is **v1.2** (`tasks-cpu/` with 32 CPU cores, 128 GiB RAM, 100 GiB disk and no GPU as default; `tasks-gpu/` with 8 CPU cores, 16 GiB RAM, 100 GiB disk and one NVIDIA H20 GPU; plus the out-of-package compliance review prompts and runner in `judge/`).
+
+Each task's `tests/test.sh` runs `tests/grade.py` in **official mode**, which requires a compliance review receipt generated via `judge/runner.py`. To check a ranking file directly without compliance review, run the grader in **scientific mode**:
 
 ```bash
 hf download UnipatAI/SPU --repo-type dataset --local-dir SPU && cd SPU
-harbor run -p tasks/fluorene-dehydration-concentrations -a oracle -e docker \
-  --override-gpus 0 --override-cpus 1 --override-memory-mb 1024 -o ../jobs
+T=tasks-cpu/fluorene-dehydration-concentrations
+python $T/tests/grade.py --mode scientific --root $T/tests \
+  --submission path/to/rankings.json --output out/
 ```
 
-The [dataset card](https://huggingface.co/datasets/UnipatAI/SPU) describes the run budget used in the paper, scoring and how to report results.
+The paper's results were obtained on **v1.0** (GPU configuration). To reproduce the paper version:
+
+```bash
+hf download UnipatAI/SPU --repo-type dataset --revision v1.0 --local-dir SPU-v1.0
+```
+
+See the [dataset card](https://huggingface.co/datasets/UnipatAI/SPU) for details on hardware variants, official vs. scientific scoring, versions (`v1.0`, `v1.1`, `v1.2`) and how to report results.
 
 ## What this repository is for
 
