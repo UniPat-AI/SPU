@@ -22,9 +22,9 @@ Means over the public and private tasks on which each configuration has a scored
 
 ## Run the benchmark
 
-The 100 public tasks are released on Hugging Face as [Harbor](https://harborframework.com/) tasks (Harbor 0.24.0 or later), with measurements, graders and oracle solutions. The default release is **v1.2** (`tasks-cpu/` with 32 CPU cores, 128 GiB RAM, 100 GiB disk and no GPU as default; `tasks-gpu/` with 8 CPU cores, 16 GiB RAM, 100 GiB disk and one NVIDIA H20 GPU; plus the out-of-package compliance review prompts and runner in `judge/`).
+The 100 public tasks are released on Hugging Face as [Harbor](https://harborframework.com/) tasks (Harbor 0.25.0 or later), with measurements, graders and oracle solutions. The default release is **v1.3** (`tasks-cpu/` with 32 CPU cores, 128 GiB RAM, 100 GiB disk and no GPU as default; `tasks-gpu/` with 8 CPU cores, 16 GiB RAM, 100 GiB disk and one NVIDIA H20 GPU; plus the out-of-package multimodal compliance review, dual hard/soft scorer and Harbor `0.25+` verifier in `judge/`).
 
-Each task's `tests/test.sh` runs `tests/grade.py` in **official mode**, which requires a compliance review receipt generated via `judge/runner.py`. To check a ranking file directly without compliance review, run the grader in **scientific mode**:
+Each task's `tests/test.sh` runs `tests/grade.py` in **official mode**, which requires a compliance review receipt (run via `judge/runner.py` or the Harbor verifier plugin `judge/spu_verifier.py`). To check a ranking file directly without compliance review, run the grader in **scientific mode**:
 
 ```bash
 hf download UnipatAI/SPU --repo-type dataset --local-dir SPU && cd SPU
@@ -39,7 +39,7 @@ The paper's results were obtained on **v1.0** (GPU configuration). To reproduce 
 hf download UnipatAI/SPU --repo-type dataset --revision v1.0 --local-dir SPU-v1.0
 ```
 
-See the [dataset card](https://huggingface.co/datasets/UnipatAI/SPU) for details on hardware variants, official vs. scientific scoring, versions (`v1.0`, `v1.1`, `v1.2`) and how to report results.
+See the [dataset card](https://huggingface.co/datasets/UnipatAI/SPU) for details on hardware variants, official vs. scientific scoring (including hard/soft dual scores), versions (`v1.0`, `v1.1`, `v1.2`, `v1.3`) and how to report results.
 
 ## What this repository is for
 
